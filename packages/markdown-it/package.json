@@ -1,5 +1,5 @@
 {
-  "name": "@gpt-vis-plugin/markdown-it",
+  "name": "markdown-it-gpt-vis",
   "version": "0.0.1",
   "description": "A markdown-it plugin to transform GPT-Vis syntax into visualizations",
   "keywords": [

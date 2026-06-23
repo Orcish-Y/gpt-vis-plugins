@@ -1,13 +1,13 @@
-# @gpt-vis-plugin/marked
+# marked-gpt-vis
 
 > A Marked extension that transforms `GPT-Vis` code blocks into `<gpt-vis>` Web Components.
 
-[![npm](https://img.shields.io/npm/v/@gpt-vis-plugin/marked)](https://www.npmjs.com/package/@gpt-vis-plugin/marked)
+[![npm](https://img.shields.io/npm/v/marked-gpt-vis)](https://www.npmjs.com/package/marked-gpt-vis)
 
 ## Installation
 
 ```bash
-pnpm add @gpt-vis-plugin/marked @antv/gpt-vis marked
+pnpm add marked-gpt-vis @antv/gpt-vis marked
 ```
 
 ## Usage
@@ -16,7 +16,7 @@ pnpm add @gpt-vis-plugin/marked @antv/gpt-vis marked
 
 ````ts
 import { Marked } from 'marked';
-import { markedGPTVis } from '@gpt-vis-plugin/marked';
+import { markedGPTVis } from 'marked-gpt-vis';
 
 const marked = new Marked();
 marked.use(markedGPTVis());

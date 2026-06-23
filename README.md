@@ -5,7 +5,7 @@
 English | [中文](./README-zh.md)
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![npm](https://img.shields.io/npm/v/@gpt-vis-plugin/rehype)](https://www.npmjs.com/package/@gpt-vis-plugin/rehype)
+[![npm](https://img.shields.io/npm/v/rehype-gpt-vis)](https://www.npmjs.com/package/rehype-gpt-vis)
 [![Site](https://img.shields.io/badge/demo-gpt--vis.antv.vision-brightgreen)](https://gpt-vis.antv.vision)
 
 ## Introduction
@@ -32,11 +32,11 @@ color #4A90D9 #6DBF66
 
 ## Packages
 
-| Package                                                  | Ecosystem        | Description                                       |
-| -------------------------------------------------------- | ---------------- | ------------------------------------------------- |
-| [`@gpt-vis-plugin/rehype`](./packages/rehype/)           | Unified / rehype | For unified ecosystem (react-markdown, MDX, etc.) |
-| [`@gpt-vis-plugin/markdown-it`](./packages/markdown-it/) | markdown-it      | For markdown-it (Vitepress, VuePress, etc.)       |
-| [`@gpt-vis-plugin/marked`](./packages/marked/)           | Marked           | For Marked (Hexo, GitBook, etc.)                  |
+| Package                                          | Ecosystem        | Description                                       |
+| ------------------------------------------------ | ---------------- | ------------------------------------------------- |
+| [`rehype-gpt-vis`](./packages/rehype/)           | Unified / rehype | For unified ecosystem (react-markdown, MDX, etc.) |
+| [`markdown-it-gpt-vis`](./packages/markdown-it/) | markdown-it      | For markdown-it (Vitepress, VuePress, etc.)       |
+| [`marked-gpt-vis`](./packages/marked/)           | Marked           | For Marked (Hexo, GitBook, etc.)                  |
 
 ## Installation
 
@@ -51,13 +51,13 @@ Choose the package that matches your Markdown renderer:
 
 ```bash
 # rehype (Unified ecosystem)
-pnpm add @gpt-vis-plugin/rehype @antv/gpt-vis
+pnpm add rehype-gpt-vis @antv/gpt-vis
 
 # markdown-it
-pnpm add @gpt-vis-plugin/markdown-it @antv/gpt-vis markdown-it
+pnpm add markdown-it-gpt-vis @antv/gpt-vis markdown-it
 
 # Marked
-pnpm add @gpt-vis-plugin/marked @antv/gpt-vis marked
+pnpm add marked-gpt-vis @antv/gpt-vis marked
 ```
 
 ## Usage
@@ -69,7 +69,7 @@ pnpm add @gpt-vis-plugin/marked @antv/gpt-vis marked
 ### Unified / rehype
 
 ```ts
-import { rehypeGPTVis } from '@gpt-vis-plugin/rehype';
+import { rehypeGPTVis } from 'rehype-gpt-vis';
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
@@ -89,7 +89,7 @@ console.log(String(html));
 
 ```ts
 import MarkdownIt from 'markdown-it';
-import { gptVisMarkdownItPlugin } from '@gpt-vis-plugin/markdown-it';
+import { gptVisMarkdownItPlugin } from 'markdown-it-gpt-vis';
 
 const md = new MarkdownIt();
 md.use(gptVisMarkdownItPlugin);
@@ -101,7 +101,7 @@ const html = md.render('# Hello\n\n\`\`\`GPT-Vis\nvis line\ndata ...\n\`\`\`');
 
 ```ts
 import { Marked } from 'marked';
-import { markedGPTVis } from '@gpt-vis-plugin/marked';
+import { markedGPTVis } from 'marked-gpt-vis';
 
 const marked = new Marked();
 marked.use(markedGPTVis());
