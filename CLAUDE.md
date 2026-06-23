@@ -8,9 +8,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 gpt-vis-plugins/
 ├── shared/gpt-vis-render/   ← Web Component + registerGPTVisElement (shared by all 3 packages)
 ├── packages/
-│   ├── markdown-it/          → @gpt-vis-plugin/markdown-it
-│   ├── marked/               → @gpt-vis-plugin/marked
-│   └── rehype/               → @gpt-vis-plugin/rehype
+│   ├── markdown-it/          → markdown-it-gpt-vis
+│   ├── marked/               → marked-gpt-vis
+│   └── rehype/               → rehype-gpt-vis
 └── site/                     ← Vite playground with 3 ecosystem tabs
 ```
 
@@ -32,8 +32,8 @@ pnpm build            # Build all packages (packages/* only, not site)
 pnpm typecheck        # Type-check all packages in parallel
 
 # Per-package (from repo root or package dir):
-pnpm --filter @gpt-vis-plugin/markdown-it build
-pnpm --filter @gpt-vis-plugin/marked typecheck
+pnpm --filter markdown-it-gpt-vis build
+pnpm --filter marked-gpt-vis typecheck
 
 # Site:
 pnpm --filter site dev       # Start playground at localhost:5173

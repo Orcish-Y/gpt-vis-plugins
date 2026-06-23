@@ -1,13 +1,13 @@
-# @gpt-vis-plugin/markdown-it
+# markdown-it-gpt-vis
 
 > A markdown-it plugin that transforms `GPT-Vis` code blocks into `<gpt-vis>` Web Components.
 
-[![npm](https://img.shields.io/npm/v/@gpt-vis-plugin/markdown-it)](https://www.npmjs.com/package/@gpt-vis-plugin/markdown-it)
+[![npm](https://img.shields.io/npm/v/markdown-it-gpt-vis)](https://www.npmjs.com/package/markdown-it-gpt-vis)
 
 ## Installation
 
 ```bash
-pnpm add @gpt-vis-plugin/markdown-it @antv/gpt-vis markdown-it
+pnpm add markdown-it-gpt-vis @antv/gpt-vis markdown-it
 ```
 
 ## Usage
@@ -16,7 +16,7 @@ pnpm add @gpt-vis-plugin/markdown-it @antv/gpt-vis markdown-it
 
 ````ts
 import MarkdownIt from 'markdown-it';
-import { gptVisMarkdownItPlugin } from '@gpt-vis-plugin/markdown-it';
+import { gptVisMarkdownItPlugin } from 'markdown-it-gpt-vis';
 
 const md = new MarkdownIt();
 md.use(gptVisMarkdownItPlugin);

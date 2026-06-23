@@ -58,8 +58,8 @@ jobs:
 
       - run: pnpm build
 
-      - name: Publish to npm
-        run: pnpm publish -r --filter './packages/*' --no-git-checks --access public
+      - name: Publish to npm (new names + legacy names)
+        run: node scripts/publish-dual.mjs
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 

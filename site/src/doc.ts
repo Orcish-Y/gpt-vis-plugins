@@ -38,13 +38,13 @@ function render() {
 <h2 id="installation">Installation</h2>
 <p>Install the package for your Markdown ecosystem, along with the peer dependency <code>@antv/gpt-vis</code>:</p>
 ${pre(`# Unified / rehype
-npm install @gpt-vis-plugin/rehype @antv/gpt-vis
+npm install rehype-gpt-vis @antv/gpt-vis
 
 # markdown-it
-npm install @gpt-vis-plugin/markdown-it @antv/gpt-vis markdown-it
+npm install markdown-it-gpt-vis @antv/gpt-vis markdown-it
 
 # marked
-npm install @gpt-vis-plugin/marked @antv/gpt-vis marked`)}
+npm install marked-gpt-vis @antv/gpt-vis marked`)}
 
 <h2 id="quick-start">Quick Start</h2>
 <p>
@@ -54,7 +54,7 @@ npm install @gpt-vis-plugin/marked @antv/gpt-vis marked`)}
 
 <h2 id="ecosystem-unified">Unified / rehype</h2>
 <p>
-  The <code>@gpt-vis-plugin/rehype</code> package provides a
+  The <code>rehype-gpt-vis</code> package provides a
   <a href="https://github.com/rehypejs/rehype" target="_blank">rehype</a> plugin
   that transforms the hast AST. Use it in any unified pipeline.
 </p>
@@ -64,7 +64,7 @@ ${pre(`import { unified } from 'unified';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import rehypeStringify from 'rehype-stringify';
-import rehypeGPTVis from '@gpt-vis-plugin/rehype';
+import rehypeGPTVis from 'rehype-gpt-vis';
 
 const html = await unified()
   .use(remarkParse)
@@ -76,7 +76,7 @@ const html = await unified()
 document.getElementById('preview').innerHTML = String(html);`)}
 
 <h3>Options</h3>
-${pre(`import rehypeGPTVis from '@gpt-vis-plugin/rehype';
+${pre(`import rehypeGPTVis from 'rehype-gpt-vis';
 
 unified()
   .use(rehypeGPTVis, {
@@ -86,14 +86,14 @@ unified()
 
 <h2 id="ecosystem-markdown-it">markdown-it</h2>
 <p>
-  The <code>@gpt-vis-plugin/markdown-it</code> package provides a
+  The <code>markdown-it-gpt-vis</code> package provides a
   <a href="https://github.com/markdown-it/markdown-it" target="_blank">markdown-it</a>
   plugin that overrides the fence renderer.
 </p>
 
 <h3>Basic Usage</h3>
 ${pre(`import MarkdownIt from 'markdown-it';
-import gptVisMarkdownItPlugin from '@gpt-vis-plugin/markdown-it';
+import gptVisMarkdownItPlugin from 'markdown-it-gpt-vis';
 
 const md = new MarkdownIt();
 md.use(gptVisMarkdownItPlugin); // register before syntax highlighters
@@ -113,14 +113,14 @@ ${pre(`md.use(gptVisMarkdownItPlugin, {
 
 <h2 id="ecosystem-marked">marked</h2>
 <p>
-  The <code>@gpt-vis-plugin/marked</code> package provides a
+  The <code>marked-gpt-vis</code> package provides a
   <a href="https://github.com/markedjs/marked" target="_blank">marked</a>
   extension.
 </p>
 
 <h3>Basic Usage</h3>
 ${pre(`import { marked } from 'marked';
-import markedGPTVis from '@gpt-vis-plugin/marked';
+import markedGPTVis from 'marked-gpt-vis';
 
 marked.use(markedGPTVis()); // register before syntax highlighters
 
@@ -163,7 +163,7 @@ ${pre(`marked.use(markedGPTVis({
 
 <h3 id="api-rehype">rehypeGPTVis(options?)</h3>
 <p>
-  The unified rehype plugin (default export of <code>@gpt-vis-plugin/rehype</code>).
+  The unified rehype plugin (default export of <code>rehype-gpt-vis</code>).
   Walks the hast tree and replaces <code>&lt;pre&gt;&lt;code class="language-gpt-vis"&gt;</code>
   nodes with <code>&lt;gpt-vis&gt;</code> elements.
 </p>
@@ -177,7 +177,7 @@ ${pre(`marked.use(markedGPTVis({
 
 <h3 id="api-markdown-it">gptVisMarkdownItPlugin(md, options?)</h3>
 <p>
-  The markdown-it plugin (default export of <code>@gpt-vis-plugin/markdown-it</code>).
+  The markdown-it plugin (default export of <code>markdown-it-gpt-vis</code>).
   Overrides <code>md.renderer.rules.fence</code> to intercept <code>gpt-vis</code> code blocks.
 </p>
 
@@ -191,7 +191,7 @@ ${pre(`marked.use(markedGPTVis({
 
 <h3 id="api-marked">markedGPTVis(options?)</h3>
 <p>
-  Factory function (default export of <code>@gpt-vis-plugin/marked</code>).
+  Factory function (default export of <code>marked-gpt-vis</code>).
   Returns a <code>MarkedExtension</code> object. Use with <code>marked.use()</code>.
 </p>
 
